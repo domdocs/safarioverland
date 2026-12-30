@@ -29,4 +29,10 @@ GRANT SELECT (
   price_tier, latitude, longitude, field_notes_slugs, featured_rank, image_attribution
 ) ON public.directory_listings TO anon;
 
+-- All site and script writes use the service role, which bypasses RLS.
+DROP POLICY IF EXISTS "anyone can submit a pending listing" ON public.directory_listings;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.directory_listings FROM anon;
+
+ALTER FUNCTION public.update_updated_at_column() SET search_path = public, pg_temp;
+
 COMMIT;

@@ -97,11 +97,10 @@ export async function isSupabaseAvailable() {
   try {
     console.log('Checking Supabase availability...')
     // Try a simple query instead of RPC
-    const { data, error } = await browserClient
+    const { error } = await browserClient
       .from('directory_listings')
-      .select('count')
+      .select('id')
       .limit(1)
-      .single()
 
     if (error && !error.message.includes('does not exist')) {
       console.error("Supabase availability check failed:", error)
