@@ -117,6 +117,8 @@ export default function PrivacyPolicyPage() {
               <li><strong>Marketing cookies:</strong> Track your browsing habits to deliver targeted advertising</li>
             </ul>
             
+            <p className="mb-4">We use Vercel Web Analytics, which counts page views anonymously, without cookies or cross-site tracking, so we can see how the site is being used.</p>
+
             <h3 className="text-xl font-semibold mb-3">4.2 Cookie Management</h3>
             <p className="mb-4">
               You can control and manage cookies in various ways. Most browsers allow you to refuse or accept cookies and to delete them. The methods for doing so vary from browser to browser, and from version to version.
