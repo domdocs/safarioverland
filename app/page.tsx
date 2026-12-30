@@ -28,7 +28,7 @@ import { MediaCaption } from "@/components/media/media-caption"
 import { HERO_VIDEOS, cardSrc, getMedia } from "@/lib/relaunch/media-select"
 import { HOME_VISUALS, guideHero } from "@/lib/relaunch/visuals"
 
-export const revalidate = 60
+export const revalidate = 3600
 
 // ─── Homepage copy ───────────────────────────────────────────────
 // Copy from handoff/relaunch/copy/SITE_COPY.md §1 (draft for Dom's
