@@ -1,3 +1,4 @@
+import { requireAdminAuth } from "@/lib/admin-auth"
 import { NextResponse } from "next/server"
 import { getSupabaseServerClient } from "@/lib/supabase"
 
@@ -17,6 +18,8 @@ export async function PUT(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
+  const denied = requireAdminAuth(request)
+  if (denied) return denied
   try {
     const { id } = await context.params
     const supabase = getSupabaseServerClient()

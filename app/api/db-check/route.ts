@@ -1,3 +1,4 @@
+import { requireAdminAuth } from "@/lib/admin-auth"
 import { getSupabaseServerClient } from "@/lib/supabase"
 import { NextResponse } from "next/server"
 
@@ -26,7 +27,9 @@ const KNOWN_TABLES = [
   "contact_messages",
 ] as const
 
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = requireAdminAuth(request)
+  if (denied) return denied
   try {
     const supabase = getSupabaseServerClient()
 
