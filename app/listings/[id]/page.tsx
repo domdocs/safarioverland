@@ -12,6 +12,13 @@ interface ListingPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
 
+export const revalidate = 3600
+export const dynamicParams = true
+
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata(
   { params }: ListingPageProps,
   parent: ResolvingMetadata,

@@ -17,8 +17,7 @@ export const metadata: Metadata = {
 // Re-fetched on every request — categories appear and disappear as
 // listings are approved or rejected, and we want that to be visible
 // immediately rather than waiting on a revalidation window.
-export const revalidate = 0
-export const dynamic = "force-dynamic"
+export const revalidate = 3600
 
 export default async function CategoriesPage() {
   const categories = await getActiveCategories()

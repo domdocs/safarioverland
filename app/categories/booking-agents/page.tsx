@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://safarioverland.com/categories/booking-agents" },
 }
 
-export const dynamic = "force-dynamic"
+export const revalidate = 3600
 
 export default async function BookingAgentsPage() {
   const settings = await getSettings()

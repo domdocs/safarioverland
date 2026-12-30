@@ -20,6 +20,13 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+export const revalidate = 3600
+export const dynamicParams = true
+
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata(
   { params }: PageProps,
   parent: ResolvingMetadata,
